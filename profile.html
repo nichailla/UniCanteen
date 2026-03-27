@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile – University Canteen Delivery</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800;900&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF3366;
+            --secondary: #00C9A7;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --text-main: #1F2937;
+            --text-muted: #4B5563;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            background: linear-gradient(-45deg, #FF9A9E, #FECFEF, #A1C4FD, #C2E9FB);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(to right, #FF3366, #00C9A7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #1F2937;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 15px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .cart-btn {
+            background: linear-gradient(135deg, var(--primary), #FF6B6B);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .cart-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 51, 102, 0.3);
+            background: rgba(255, 51, 102, 0.08);
+            color: #FF3366;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logout-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 51, 102, 0.18);
+        }
+
+        .page-wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        /* SIDEBAR */
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: var(--radius-xl);
+            padding: 32px 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeIn 0.4s ease both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .avatar-ring {
+            width: 92px;
+            height: 92px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #FF6B6B, var(--secondary));
+            padding: 3px;
+            margin: 0 auto 16px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .avatar-ring:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar-ring.loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            color: var(--primary);
+            overflow: hidden;
+        }
+
+        .avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-upload-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .avatar-ring:hover .avatar-upload-overlay {
+            opacity: 1;
+        }
+
+        .avatar-upload-overlay svg {
+            width: 24px;
+            height: 24px;
+            color: #fff;
+        }
+
+        #avatarInput {
+            display: none;
+        }
+
+        .profile-name {
+            font-size: 22px;
+            font-weight: 800;
+            color: #111;
+            margin-bottom: 4px;
+        }
+
+        .profile-email {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .profile-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 201, 167, 0.12);
+            color: var(--secondary);
+            border-radius: 50px;
+            padding: 5px 14px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .profile-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .sidebar-nav {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            font-weight: 700;
+            font-size: 15px;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.25s;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-item:last-child {
+            border-bottom: none;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--primary);
+        }
+
+        .nav-item .nav-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-item .nav-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .nav-item.danger:hover {
+            color: #FF3B30;
+        }
+
+        .nav-item .arrow {
+            margin-left: auto;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* MAIN CONTENT */
+
+        .content-panel {
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .content-panel.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .panel-card {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+
+        .panel-title {
+            font-size: 22px;
+            color: #111;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-title svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* STATS ROW */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-num {
+            font-family: 'Outfit', sans-serif;
+            font-size: 30px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-lbl {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* FORM */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px 16px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.6);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            color: #111;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 4px rgba(255, 51, 102, 0.12);
+        }
+
+        .span-full {
+            grid-column: 1/-1;
+        }
+
+        .save-btn {
+            padding: 13px 28px;
+            background: linear-gradient(135deg, var(--primary), #FF6B6B);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .save-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(255, 51, 102, 0.4);
+        }
+
+        .save-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* RECENT ORDERS */
+        .mini-order {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+        }
+
+        .mini-order:last-child {
+            border-bottom: none;
+        }
+
+        .mini-emoji {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mini-emoji svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .mini-info {
+            flex: 1;
+        }
+
+        .mini-name {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: #111;
+        }
+
+        .mini-date {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .mini-price {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            font-size: 16px;
+            color: var(--primary);
+        }
+
+        .mini-status {
+            font-family: 'Outfit', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .mini-status svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .s-completed {
+            background: rgba(0, 201, 167, 0.15);
+            color: #007A65;
+        }
+
+        .s-pending {
+            background: rgba(245, 158, 11, 0.15);
+            color: #B45309;
+        }
+
+        .s-preparing {
+            background: rgba(168, 85, 247, 0.15);
+            color: #7C3AED;
+        }
+
+        /* WISHLIST */
+        .wish-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 14px;
+        }
+
+        .wish-item {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .wish-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .wish-emoji {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wish-emoji svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .wish-name {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            color: #111;
+            margin-bottom: 6px;
+        }
+
+        .wish-price {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            font-size: 16px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .wish-add {
+            width: 100%;
+            padding: 8px;
+            background: linear-gradient(135deg, var(--secondary), #00E5FF);
+            color: #004D40;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .wish-add:hover {
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .wish-remove {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 59, 48, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 11px;
+            cursor: pointer;
+            color: #FF3B30;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .wish-remove svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .wish-remove:hover {
+            background: #FF3B30;
+            color: #fff;
+        }
+
+        .empty-message {
+            color: var(--text-muted);
+            font-size: 14px;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .empty-message a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: var(--radius-lg);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 30px 40px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .footer-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(to right, #FF3366, #00C9A7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .footer-logo svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        @media(max-width:800px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-sidebar {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:480px) {
+            .profile-sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 14px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="shop.html" class="logo">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 9H13V7H11M11 13H13V11H11M11 17H13V15H11M17 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V7L17 3Z" fill="url(#grad)"/>
+                <defs>
+                    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#FF3366;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#00C9A7;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            UniCanteen
+        </a>
+        <nav>
+            <a href="shop.html">Shop</a>
+            <a href="orders.html">Orders</a>
+            <a href="profile.html" class="active">Profile</a>
+        </nav>
+        <div style="display:flex;gap:10px;align-items:center;">
+            <a href="cart.html" class="cart-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 18C5.9 18 5 18.9 5 20C5 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18ZM1 2V4H3L6.6 11.59L5.24 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.26 15 7.13 14.89 7.1 14.73L8.1 13H15.55C16.3 13 16.96 12.58 17.3 11.97L20.88 5.5C20.95 5.34 21 5.17 21 5C21 4.45 20.55 4 20 4H5.21L4.27 2H1ZM17 18C15.9 18 15 18.9 15 20C15 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18Z"/>
+                </svg>
+                Cart
+            </a>
+            <button class="logout-btn" onclick="logout()">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 7L15.59 8.41L18.17 11H8V13H18.17L15.59 15.59L17 17L23 11L17 7ZM4 5H11V3H4C2.9 3 2 3.9 2 5V19C2 20.1 2.9 21 4 21H11V19H4V5Z"/>
+                </svg>
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <div class="page-wrap">
+        <div class="profile-layout">
+            <!-- SIDEBAR -->
+            <aside class="profile-sidebar">
+                <div class="profile-card">
+                    <div class="avatar-ring" onclick="document.getElementById('avatarInput').click()" title="Click to upload profile picture">
+                        <div class="avatar-inner" id="avatarDisplay">?</div>
+                        <div class="avatar-upload-overlay">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 5V19H5V5H19ZM13 9H11V13H7V15H11V19H13V15H17V13H13V9Z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <input type="file" id="avatarInput" accept="image/*" onchange="uploadProfilePicture(event)">
+                    <div class="profile-name" id="sidebarName">Loading…</div>
+                    <div class="profile-email" id="sidebarEmail"></div>
+                    <span class="profile-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM13 9H11V14H13V9ZM13 17H11V15H13V17Z"/>
+                        </svg>
+                        Student Member
+                    </span>
+                </div>
+                <div class="sidebar-nav">
+                    <div class="nav-item active" onclick="showPanel('overview',this)">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 20V14H14V20H19V12H22L12 3L2 12H5V20H10Z"/>
+                            </svg>
+                        </span>
+                        Overview
+                        <span class="arrow">›</span>
+                    </div>
+                    <div class="nav-item" onclick="showPanel('edit',this)">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 17.25V21H6.75L17.81 9.94L14.06 6.19L3 17.25Z"/>
+                                <path d="M20.71 7.04C21.1 6.65 21.1 6.02 20.71 5.63L18.37 3.29C17.98 2.9 17.35 2.9 16.96 3.29L15.12 5.12L18.87 8.87L20.71 7.04Z"/>
+                            </svg>
+                        </span>
+                        Edit Profile
+                        <span class="arrow">›</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+
+                <!-- OVERVIEW -->
+                <div id="overviewPanel" class="content-panel active">
+                    <div class="panel-card">
+                        <h2 class="panel-title">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19 13H13V19H19V13ZM16 1H4C2.9 1 2 1.9 2 3V21C2 22.1 2.9 23 4 23H20C21.1 23 22 22.1 22 21V8L16 1Z"/>
+                            </svg>
+                            Welcome back, <span id="welcomeName">…</span>!
+                        </h2>
+                        <div class="stats-row">
+                            <div class="stat-card">
+                                <div class="stat-num" id="statOrders">–</div>
+                                <div class="stat-lbl">Total Orders</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-num" id="statSpent">–</div>
+                                <div class="stat-lbl">Total Spent</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-num" id="statWishlist">–</div>
+                                <div class="stat-lbl">Wishlist Items</div>
+                            </div>
+                        </div>
+                        <h3 style="font-size:17px;margin-bottom:16px;color:#111;display:flex;align-items:center;gap:8px;">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;">
+                                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z"/>
+                            </svg>
+                            Recent Orders
+                        </h3>
+                        <div id="recentOrdersList">
+                            <p class="empty-message">No orders yet. <a href="shop.html">Start ordering →</a></p>
+                        </div>
+                        <br>
+                        <a href="orders.html"
+                            style="color:var(--primary);font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;text-decoration:none;">View
+                            All Orders →</a>
+                    </div>
+                </div>
+
+                <!-- EDIT PROFILE -->
+                <div id="editPanel" class="content-panel">
+                    <div class="panel-card">
+                        <h2 class="panel-title">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 17.25V21H6.75L17.81 9.94L14.06 6.19L3 17.25Z"/>
+                                <path d="M20.71 7.04C21.1 6.65 21.1 6.02 20.71 5.63L18.37 3.29C17.98 2.9 17.35 2.9 16.96 3.29L15.12 5.12L18.87 8.87L20.71 7.04Z"/>
+                            </svg>
+                            Edit Profile
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group"><label>First Name</label><input type="text" id="editFirstName">
+                            </div>
+                            <div class="form-group"><label>Last Name</label><input type="text" id="editLastName"></div>
+                            <div class="form-group"><label>Email</label><input type="email" id="editEmail" readonly
+                                    style="opacity:0.6;cursor:not-allowed;"></div>
+                            <div class="form-group"><label>Phone Number</label><input type="tel" id="editPhone"
+                                    placeholder="09XX XXX XXXX"></div>
+                        </div>
+                        <button class="save-btn" id="saveBtn" onclick="saveProfile()">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V7L17 3ZM12 19C10.9 19 10 18.1 10 17C10 15.9 10.9 15 12 15C13.1 15 14 15.9 14 17C14 18.1 13.1 19 12 19ZM15 9H5V5H15V9Z"/>
+                            </svg>
+                            Save Changes
+                        </button>
+                    </div>
+                    <div class="panel-card">
+                        <h2 class="panel-title">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 8H17V6C17 3.24 14.76 1 12 1C9.24 1 7 3.24 7 6V8H6C4.9 8 4 8.9 4 10V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V10C20 8.9 19.1 8 18 8ZM9 6C9 4.34 10.34 3 12 3C13.66 3 15 4.34 15 6V8H9V6ZM18 20H6V10H18V20ZM12 17C13.1 17 14 16.1 14 15C14 13.9 13.1 13 12 13C10.9 13 10 13.9 10 15C10 16.1 10.9 17 12 17Z"/>
+                            </svg>
+                            Change Password
+                        </h2>
+                        <div class="form-grid" style="grid-template-columns:1fr">
+                            <div class="form-group"><label>New Password</label><input type="password" id="newPw"
+                                    placeholder="Min. 8 characters"></div>
+                            <div class="form-group"><label>Confirm New Password</label><input type="password"
+                                    id="confirmPw" placeholder="Repeat new password"></div>
+                        </div>
+                        <button class="save-btn" id="pwBtn" onclick="changePassword()">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 8H17V6C17 3.24 14.76 1 12 1C9.24 1 7 3.24 7 6V8H6C4.9 8 4 8.9 4 10V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V10C20 8.9 19.1 8 18 8ZM9 6C9 4.34 10.34 3 12 3C13.66 3 15 4.34 15 6V8H9V6ZM18 20H6V10H18V20ZM12 17C13.1 17 14 16.1 14 15C14 13.9 13.1 13 12 13C10.9 13 10 13.9 10 15C10 16.1 10.9 17 12 17Z"/>
+                            </svg>
+                            Update Password
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ORDERS -->
+                <div id="ordersPanel" class="content-panel">
+                    <div class="panel-card">
+                        <h2 class="panel-title">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 6.5C18 4.57 16.43 3 14.5 3C13.39 3 12.4 3.57 11.82 4.41C11.4 3.57 10.39 3 9.5 3C7.57 3 6 4.57 6 6.5C6 8.24 7.24 9.71 8.87 9.95C8.98 9.97 9.08 10 9.19 10H14.82C14.92 10 15.02 9.97 15.13 9.95C16.76 9.71 18 8.24 18 6.5ZM20 11H4C2.9 11 2 11.9 2 13V20C2 21.1 2.9 22 4 22H20C21.1 22 22 21.1 22 20V13C22 11.9 21.1 11 20 11Z"/>
+                            </svg>
+                            My Orders
+                        </h2>
+                        <div id="ordersListContainer">
+                            <p class="empty-message">No orders yet. <a href="shop.html">Start ordering →</a></p>
+                        </div>
+                        <br><a href="orders.html"
+                            style="color:var(--primary);font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;text-decoration:none;">View
+                            All Orders →</a>
+                    </div>
+                </div>
+
+                <!-- WISHLIST -->
+                <div id="wishlistPanel" class="content-panel">
+                    <div class="panel-card">
+                        <h2 class="panel-title">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/>
+                            </svg>
+                            My Wishlist
+                        </h2>
+                        <div class="wish-grid" id="wishGrid">
+                            <p class="empty-message" style="grid-column:1/-1;">Your wishlist is empty. <a
+                                    href="shop.html">Browse items →</a></p>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <span class="footer-logo">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 9H13V7H11M11 13H13V11H11M11 17H13V15H11M17 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V7L17 3Z"/>
+            </svg>
+            UniCanteen Delivery
+        </span>
+        <p>© 2025 UniCanteen · Built with ❤️ for students</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script>
+        function showPanel(id, navEl) {
+            document.querySelectorAll('.content-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(id + 'Panel').classList.add('active');
+            if (navEl) navEl.classList.add('active');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        /* ── POPULATE UI FROM PROFILE ── */
+        function populateProfile(profile, email) {
+            // Get full name from profile
+            const fullName = profile?.full_name?.trim() || '';
+
+            // Skip if full_name is 'admin' or empty
+            let firstName = '';
+            let lastName = '';
+            let displayName = '';
+
+            if (fullName && fullName !== 'admin' && fullName !== '') {
+                const parts = fullName.split(' ');
+                firstName = parts[0];
+                lastName = parts.slice(1).join(' ');
+                displayName = fullName;
+            } else {
+                // Fall back to email prefix if no valid full_name
+                displayName = email.split('@')[0] || 'Student';
+            }
+
+            const initial = (displayName[0] || '?').toUpperCase();
+
+            // Display avatar or initial
+            const avatarDisplay = document.getElementById('avatarDisplay');
+            if (profile?.avatar_url) {
+                avatarDisplay.innerHTML = `<img src="${profile.avatar_url}" alt="Profile">`;
+            } else {
+                avatarDisplay.textContent = initial;
+            }
+
+            document.getElementById('sidebarName').textContent = displayName;
+            document.getElementById('sidebarEmail').textContent = email;
+            document.getElementById('welcomeName').textContent = firstName || displayName;
+
+            // Edit form
+            document.getElementById('editFirstName').value = firstName;
+            document.getElementById('editLastName').value = lastName;
+            document.getElementById('editEmail').value = email;
+        }
+
+        /* ── UPLOAD PROFILE PICTURE ── */
+        async function uploadProfilePicture(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                showToast('❌ Please select an image file');
+                return;
+            }
+
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('❌ File size must be less than 5MB');
+                return;
+            }
+
+            const avatarRing = document.querySelector('.avatar-ring');
+            avatarRing.classList.add('loading');
+
+            try {
+                const user = await getUser();
+                if (!user) {
+                    showToast('❌ Not authenticated');
+                    avatarRing.classList.remove('loading');
+                    return;
+                }
+
+                // Upload to Supabase Storage
+                const fileName = `profile-${Date.now()}.jpg`;
+                const filePath = `${user.id}/${fileName}`;
+
+                const { error: uploadError } = await sb.storage
+                    .from('user-profiles')
+                    .upload(filePath, file, { upsert: false });
+
+                if (uploadError) {
+                    showToast('❌ Upload failed: ' + uploadError.message);
+                    avatarRing.classList.remove('loading');
+                    return;
+                }
+
+                // Get public URL
+                const { data } = sb.storage
+                    .from('user-profiles')
+                    .getPublicUrl(filePath);
+
+                const avatarUrl = data.publicUrl;
+
+                // Update profile in database
+                const { error: updateError } = await sb
+                    .from('profiles')
+                    .update({ avatar_url: avatarUrl })
+                    .eq('id', user.id);
+
+                if (updateError) {
+                    showToast('❌ Failed to save avatar URL: ' + updateError.message);
+                    avatarRing.classList.remove('loading');
+                    return;
+                }
+
+                // Update UI
+                const avatarDisplay = document.getElementById('avatarDisplay');
+                avatarDisplay.innerHTML = `<img src="${avatarUrl}" alt="Profile">`;
+
+                showToast('✅ Profile picture uploaded successfully!');
+                avatarRing.classList.remove('loading');
+
+            } catch (err) {
+                showToast('❌ Error: ' + err.message);
+                avatarRing.classList.remove('loading');
+            }
+
+            // Reset input
+            event.target.value = '';
+        }
+
+        /* ── LOAD ORDERS ── */
+        function renderOrders(orders, containerId, limit) {
+            const container = document.getElementById(containerId);
+            if (!orders || !orders.length) {
+                container.innerHTML = '<p class="empty-message">No orders yet. <a href="shop.html">Start ordering →</a></p>';
+                return;
+            }
+            const list = limit ? orders.slice(0, limit) : orders;
+            const statusClass = s => {
+                const lower = s.toLowerCase();
+                if (lower === 'completed') return 's-completed';
+                if (lower === 'preparing') return 's-preparing';
+                return 's-pending';
+            };
+
+            container.innerHTML = list.map(o => {
+                const statusEmoji = o.status.toLowerCase() === 'completed' 
+                    ? '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M9 16.2L4.8 12L3.4 13.41L9 19L21 7L19.59 5.59L9 16.2Z"/></svg>'
+                    : o.status.toLowerCase() === 'preparing'
+                    ? '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z"/></svg>'
+                    : '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z"/></svg>';
+
+                return `
+                <div class="mini-order">
+                    <span class="mini-emoji">
+                        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z"/>
+                        </svg>
+                    </span>
+                    <div class="mini-info">
+                        <div class="mini-name">Order #${o.id.substring(0, 8).toUpperCase()}</div>
+                        <div class="mini-date">${new Date(o.created_at).toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+                    </div>
+                    <span class="mini-price">₱${Number(o.total_price || 0).toLocaleString()}</span>
+                    <span class="mini-status ${statusClass(o.status)}">
+                        ${statusEmoji}
+                        ${o.status}
+                    </span>
+                </div>`;
+            }).join('');
+        }
+
+        /* ── SAVE PROFILE ── */
+        async function saveProfile() {
+            const btn = document.getElementById('saveBtn');
+            btn.disabled = true;
+            btn.textContent = 'Saving…';
+
+            const firstName = document.getElementById('editFirstName').value.trim();
+            const lastName = document.getElementById('editLastName').value.trim();
+            const fullName = [firstName, lastName].filter(Boolean).join(' ');
+
+            const user = await getUser();
+            const { error } = await sb.from('profiles').update({
+                full_name: fullName || 'Student',
+                first_name: firstName,
+                last_name: lastName,
+            }).eq('id', user.id);
+
+            btn.disabled = false;
+            btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V7L17 3ZM12 19C10.9 19 10 18.1 10 17C10 15.9 10.9 15 12 15C13.1 15 14 15.9 14 17C14 18.1 13.1 19 12 19ZM15 9H5V5H15V9Z"/></svg>Save Changes';
+
+            if (error) { showToast('❌ Error: ' + error.message); return; }
+            showToast('✅ Profile saved successfully!');
+            const profile = await getProfile();
+            populateProfile(profile, document.getElementById('editEmail').value);
+        }
+
+        /* ── CHANGE PASSWORD ── */
+        async function changePassword() {
+            const newPw = document.getElementById('newPw').value;
+            const confirmPw = document.getElementById('confirmPw').value;
+            if (!newPw || newPw.length < 8) { showToast('⚠️ Password must be at least 8 characters.'); return; }
+            if (newPw !== confirmPw) { showToast('⚠️ Passwords do not match.'); return; }
+
+            const btn = document.getElementById('pwBtn');
+            btn.disabled = true;
+            btn.textContent = 'Updating…';
+
+            const { error } = await sb.auth.updateUser({ password: newPw });
+            btn.disabled = false;
+            btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M18 8H17V6C17 3.24 14.76 1 12 1C9.24 1 7 3.24 7 6V8H6C4.9 8 4 8.9 4 10V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V10C20 8.9 19.1 8 18 8ZM9 6C9 4.34 10.34 3 12 3C13.66 3 15 4.34 15 6V8H9V6ZM18 20H6V10H18V20ZM12 17C13.1 17 14 16.1 14 15C14 13.9 13.1 13 12 13C10.9 13 10 13.9 10 15C10 16.1 10.9 17 12 17Z"/></svg>Update Password';
+
+            if (error) { showToast('❌ ' + error.message); return; }
+            showToast('🔒 Password updated successfully!');
+            document.getElementById('newPw').value = '';
+            document.getElementById('confirmPw').value = '';
+        }
+
+        /* ── WISHLIST ── */
+        function renderWishlist() {
+            const wishlist = JSON.parse(localStorage.getItem('canteen_wishlist') || '[]');
+            const container = document.getElementById('wishGrid');
+
+            if (!wishlist.length) {
+                container.innerHTML = '<p class="empty-message" style="grid-column:1/-1;">Your wishlist is empty. <a href="shop.html">Browse items →</a></p>';
+                return;
+            }
+
+            container.innerHTML = wishlist.map((itemId, idx) => `
+                <div class="wish-item">
+                    <span class="wish-emoji">
+                        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z"/>
+                        </svg>
+                    </span>
+                    <div class="wish-name">Menu Item #${idx + 1}</div>
+                    <div class="wish-price">₱--</div>
+                    <button class="wish-add" onclick="showToast('✅ Added to cart!')">+ Add to Cart</button>
+                    <button class="wish-remove" onclick="removeWish(this,'${itemId}')">
+                        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z"/>
+                        </svg>
+                    </button>
+                </div>`).join('');
+
+            document.getElementById('statWishlist').textContent = wishlist.length;
+        }
+
+        function removeWish(btn, itemId) {
+            btn.closest('.wish-item').style.opacity = '0';
+            btn.closest('.wish-item').style.transform = 'scale(0.9)';
+            setTimeout(() => btn.closest('.wish-item').remove(), 300);
+
+            let wishlist = JSON.parse(localStorage.getItem('canteen_wishlist') || '[]');
+            wishlist = wishlist.filter(id => id !== itemId);
+            localStorage.setItem('canteen_wishlist', JSON.stringify(wishlist));
+
+            showToast('Removed from wishlist.');
+            renderWishlist();
+        }
+
+        /* ── INIT ── */
+        (async () => {
+            const user = await requireAuth();
+            if (!user) return;
+
+            const profile = await getProfile();
+            populateProfile(profile || {}, user.email);
+
+            // Load orders
+            const { data: orders, error } = await sb
+                .from('orders')
+                .select('id, created_at, total_price, status')
+                .eq('buyer_id', user.id)
+                .order('created_at', { ascending: false });
+
+            if (!error && orders) {
+                const totalSpent = orders.reduce((s, o) => s + Number(o.total_price || 0), 0);
+                document.getElementById('statOrders').textContent = orders.length;
+                document.getElementById('statSpent').textContent = '₱' + totalSpent.toLocaleString();
+                renderOrders(orders, 'recentOrdersList', 3);
+                renderOrders(orders, 'ordersListContainer', null);
+            }
+
+            renderWishlist();
+        })();
+    </script>
+</body>
+
+</html>

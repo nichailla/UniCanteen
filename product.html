@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product – Campus Supply Store</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800;900&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF3366;
+            --secondary: #00C9A7;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --text-main: #1F2937;
+            --text-muted: #4B5563;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            background: linear-gradient(-45deg, #FF9A9E, #FECFEF, #A1C4FD, #C2E9FB);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(to right, #FF3366, #00C9A7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #1F2937;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .cart-btn {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary), #FF6B6B);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(255, 51, 102, 0.4);
+        }
+
+        .cart-count {
+            background: #fff;
+            color: var(--primary);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .logout-btn {
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid rgba(255, 51, 102, 0.3);
+            background: rgba(255, 51, 102, 0.08);
+            color: #FF3366;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 51, 102, 0.18);
+        }
+
+        .logout-btn svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 4px;
+            display: inline-block;
+        }
+
+        /* BREADCRUMB */
+        .breadcrumb {
+            max-width: 1100px;
+            margin: 28px auto 0;
+            padding: 0 24px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .breadcrumb a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb span {
+            color: #111;
+            margin: 0 8px;
+        }
+
+        /* PRODUCT LAYOUT */
+        .product-layout {
+            max-width: 1100px;
+            margin: 24px auto 80px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        /* IMAGE SECTION */
+
+        .main-img {
+            width: 100%;
+            height: 380px;
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.08), rgba(0, 201, 167, 0.12));
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(10px);
+            margin-bottom: 16px;
+            transition: transform 0.4s;
+            cursor: zoom-in;
+        }
+
+        .main-img svg {
+            width: 120px;
+            height: 120px;
+        }
+
+        .main-img:hover {
+            transform: scale(1.02);
+        }
+
+        .thumb-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .thumb {
+            width: 76px;
+            height: 76px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .thumb svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .thumb:hover,
+        .thumb.active {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(1.08);
+        }
+
+        /* INFO SECTION */
+
+        .product-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--primary), #FF6B6B);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 5px 14px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+
+        .product-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .product-title {
+            font-size: clamp(26px, 4vw, 36px);
+            color: #111;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .stars-big {
+            font-size: 18px;
+            color: #F59E0B;
+        }
+
+        .review-count {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .review-link {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .price-main {
+            font-family: 'Outfit', sans-serif;
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .price-orig {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .price-save {
+            background: rgba(0, 201, 167, 0.15);
+            color: var(--secondary);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+
+        .divider-line {
+            height: 1px;
+            background: rgba(0, 0, 0, 0.08);
+            margin: 20px 0;
+        }
+
+        .desc-text {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.75;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .feature-item svg {
+            width: 16px;
+            height: 16px;
+            color: var(--secondary);
+            flex-shrink: 0;
+        }
+
+        .qty-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .qty-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .qty-ctrl {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-md);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: transparent;
+            font-size: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #374151;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .qty-num {
+            width: 48px;
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 17px;
+            color: #111;
+            border: none;
+            background: transparent;
+            outline: none;
+        }
+
+        .stock-badge {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stock-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cart {
+            flex: 2;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), #FF6B6B);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-lg);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 17px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(255, 51, 102, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-cart svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-cart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(255, 51, 102, 0.45);
+        }
+
+        .btn-wish {
+            flex: 1;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-radius: var(--radius-lg);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 17px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-wish svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-wish:hover {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--primary);
+        }
+
+        .delivery-info {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .delivery-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            padding: 6px 0;
+        }
+
+        .delivery-row svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* REVIEWS */
+        .reviews-section {
+            max-width: 1100px;
+            margin: 0 auto 80px;
+            padding: 0 24px;
+        }
+
+        .reviews-section h2 {
+            font-size: 28px;
+            margin-bottom: 24px;
+            color: #111;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reviews-section h2 svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            transition: all 0.3s;
+        }
+
+        .review-card:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateY(-4px);
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #FF6B6B);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            font-size: 15px;
+            color: #111;
+        }
+
+        .review-date {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .review-stars {
+            font-size: 14px;
+            color: #F59E0B;
+            margin-bottom: 8px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* RELATED */
+        .related-section {
+            max-width: 1100px;
+            margin: 0 auto 80px;
+            padding: 0 24px;
+        }
+
+        .related-section h2 {
+            font-size: 28px;
+            margin-bottom: 24px;
+            color: #111;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: var(--radius-xl);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .r-img {
+            height: 120px;
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.07), rgba(0, 201, 167, 0.1));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .r-img svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .r-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            color: #111;
+            margin-bottom: 8px;
+        }
+
+        .r-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .r-price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .r-btn {
+            background: linear-gradient(135deg, var(--secondary), #00E5FF);
+            color: #004D40;
+            border: none;
+            padding: 7px 14px;
+            border-radius: var(--radius-md);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .r-btn:hover {
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: var(--radius-lg);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 30px 40px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .footer-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(to right, #FF3366, #00C9A7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .footer-logo svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        @media(max-width:800px) {
+            .product-layout {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            header {
+                padding: 14px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="product.html" class="logo">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 9V22H18V9M6 9L7 3H17L18 9M10 13V19M14 13V19"/>
+            </svg>
+            Campus Supply
+        </a>
+        <nav>
+            <a href="shop.html">Shop</a>
+            <a href="orders.html">Orders</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+        <div style="display:flex;gap:10px;align-items:center;">
+            <a href="cart.html" class="cart-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 18C5.9 18 5 18.9 5 20C5 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18ZM1 2V4H3L6.6 11.59L5.24 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.26 15 7.13 14.89 7.1 14.73L8.1 13H15.55C16.3 13 16.96 12.58 17.3 11.97L20.88 5.5C20.95 5.34 21 5.17 21 5C21 4.45 20.55 4 20 4H5.21L4.27 2H1ZM17 18C15.9 18 15 18.9 15 20C15 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18Z"/>
+                </svg>
+                Cart <span class="cart-count" id="cartCount">0</span>
+            </a>
+            <button class="logout-btn" onclick="logout()">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 7L15.59 8.41L18.17 11H8V13H18.17L15.59 15.59L17 17L23 11L17 7ZM4 5H11V3H4C2.9 3 2 3.9 2 5V19C2 20.1 2.9 21 4 21H11V19H4V5Z"/>
+                </svg>
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="index.html">Home</a><span>/</span>
+        <a href="shop.html">Shop</a><span>/</span>
+        <a href="shop.html">Notebooks & Paper</a><span>/</span>
+        Spiral Notebook Set
+    </div>
+
+    <div class="product-layout">
+        <div class="image-section">
+            <div class="main-img" id="mainImg">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 6H20C21.1 6 22 6.9 22 8V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V8C2 6.9 2.9 6 4 6Z" fill="url(#grad1)"/>
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#FF3366;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00C9A7;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <line x1="6" y1="10" x2="18" y2="10" stroke="white" stroke-width="1.5"/>
+                    <line x1="6" y1="14" x2="18" y2="14" stroke="white" stroke-width="1.5"/>
+                    <line x1="6" y1="18" x2="18" y2="18" stroke="white" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <div class="thumb-row">
+                <div class="thumb active" onclick="changeMainImg(0)">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 6H20C21.1 6 22 6.9 22 8V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V8C2 6.9 2.9 6 4 6Z"/>
+                    </svg>
+                </div>
+                <div class="thumb" onclick="changeMainImg(1)">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 6H20C21.1 6 22 6.9 22 8V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V8C2 6.9 2.9 6 4 6Z" fill="#FF6B6B"/>
+                    </svg>
+                </div>
+                <div class="thumb" onclick="changeMainImg(2)">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 6H20C21.1 6 22 6.9 22 8V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V8C2 6.9 2.9 6 4 6Z" fill="#00C9A7"/>
+                    </svg>
+                </div>
+                <div class="thumb" onclick="changeMainImg(3)">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 6H20C21.1 6 22 6.9 22 8V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V8C2 6.9 2.9 6 4 6Z" fill="#3B82F6"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="info-section">
+            <span class="product-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L15.09 8.26H21.77L16.84 12.45L18.93 18.71L12 14.52L5.07 18.71L7.16 12.45L2.23 8.26H8.91L12 2Z"/>
+                </svg>
+                BESTSELLER
+            </span>
+            <h1 class="product-title">Spiral Notebook Set</h1>
+            <div class="rating-row">
+                <span class="stars-big">⭐⭐⭐⭐⭐</span>
+                <span class="review-count">4.9</span>
+                <a class="review-link" href="#reviews">(124 reviews)</a>
+            </div>
+            <div class="price-row">
+                <span class="price-main">₱149</span>
+                <span class="price-orig">₱199</span>
+                <span class="price-save">Save ₱50</span>
+            </div>
+            <div class="divider-line"></div>
+            <p class="desc-text">A5 college-ruled notebooks in a set of 3 vibrant colors — perfect for subject coding.
+                Each notebook has 80 sheets of smooth acid-free paper that works great with any pen type. Spiral binding
+                opens flat for comfortable writing.</p>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 16.2L4.8 12L3.4 13.41L9 19L21 7L19.59 5.59L9 16.2Z"/>
+                    </svg>
+                    A5 size (148 × 210 mm) — fits any bag
+                </div>
+                <div class="feature-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 16.2L4.8 12L3.4 13.41L9 19L21 7L19.59 5.59L9 16.2Z"/>
+                    </svg>
+                    80 sheets / 160 pages per notebook
+                </div>
+                <div class="feature-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 16.2L4.8 12L3.4 13.41L9 19L21 7L19.59 5.59L9 16.2Z"/>
+                    </svg>
+                    College-ruled (8mm line spacing)
+                </div>
+                <div class="feature-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 16.2L4.8 12L3.4 13.41L9 19L21 7L19.59 5.59L9 16.2Z"/>
+                    </svg>
+                    Comes in 3 colors: Blue, Pink, Green
+                </div>
+                <div class="feature-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 16.2L4.8 12L3.4 13.41L9 19L21 7L19.59 5.59L9 16.2Z"/>
+                    </svg>
+                    Acid-free paper — no bleed-through
+                </div>
+            </div>
+            <div class="qty-row">
+                <span class="qty-label">Qty:</span>
+                <div class="qty-ctrl">
+                    <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                    <input class="qty-num" type="number" id="qty" value="1" min="1" max="20">
+                    <button class="qty-btn" onclick="changeQty(1)">+</button>
+                </div>
+                <span class="stock-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 16.2L4.8 12L3.4 13.41L9 19L21 7L19.59 5.59L9 16.2Z"/>
+                    </svg>
+                    In Stock (43 left)
+                </span>
+            </div>
+            <div class="action-row">
+                <button class="btn-cart" onclick="addToCart()">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 18C5.9 18 5 18.9 5 20C5 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18ZM1 2V4H3L6.6 11.59L5.24 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.26 15 7.13 14.89 7.1 14.73L8.1 13H15.55C16.3 13 16.96 12.58 17.3 11.97L20.88 5.5C20.95 5.34 21 5.17 21 5C21 4.45 20.55 4 20 4H5.21L4.27 2H1ZM17 18C15.9 18 15 18.9 15 20C15 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18Z"/>
+                    </svg>
+                    Add to Cart
+                </button>
+                <button class="btn-wish" onclick="toggleWish(this)">
+                    <svg class="heart-empty" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+                        <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/>
+                    </svg>
+                    Wishlist
+                </button>
+            </div>
+            <div class="delivery-info">
+                <div class="delivery-row">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 18.5C19.1 18.5 20 17.6 20 16.5C20 15.4 19.1 14.5 18 14.5C16.9 14.5 16 15.4 16 16.5C16 17.6 16.9 18.5 18 18.5ZM1 2V4H3L6.6 11.59L5.24 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.26 15 7.13 14.89 7.1 14.73L8.1 13H15.55C16.3 13 16.96 12.58 17.3 11.97L20.88 5.5C20.95 5.34 21 5.17 21 5C21 4.45 20.55 4 20 4H5.21L4.27 2H1ZM9 18.5C10.1 18.5 11 17.6 11 16.5C11 15.4 10.1 14.5 9 14.5C7.9 14.5 7 15.4 7 16.5C7 17.6 7.9 18.5 9 18.5Z"/>
+                    </svg>
+                    Same-day campus delivery (order before 12nn)
+                </div>
+                <div class="delivery-row">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z"/>
+                    </svg>
+                    Cash on Delivery available
+                </div>
+                <div class="delivery-row">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 14C5.9 14 5 13.1 5 12C5 10.9 5.9 10 7 10C8.1 10 9 10.9 9 12C9 13.1 8.1 14 7 14ZM12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM17 14C15.9 14 15 13.1 15 12C15 10.9 15.9 10 17 10C18.1 10 19 10.9 19 12C19 13.1 18.1 14 17 14Z"/>
+                    </svg>
+                    Free returns within 7 days
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div id="reviews"></div>
+    <div class="reviews-section">
+        <h2>
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 19H20C21.1 19 22 18.1 22 17V4C22 2.9 21.1 2 20 2Z"/>
+            </svg>
+            What Students Say
+        </h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="reviewer">
+                    <div class="avatar">M</div>
+                    <div>
+                        <div class="reviewer-name">Maria Santos</div>
+                        <div class="review-date">March 2025</div>
+                    </div>
+                </div>
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">Super cute and functional! I use the pink one for Math, blue for Science, and
+                    green for English. The paper is thick enough that my gel pens don't bleed through.</p>
+            </div>
+            <div class="review-card">
+                <div class="reviewer">
+                    <div class="avatar">J</div>
+                    <div>
+                        <div class="reviewer-name">Juan dela Cruz</div>
+                        <div class="review-date">February 2025</div>
+                    </div>
+                </div>
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">Great value for money! Delivered right to my dorm room. The spiral is sturdy and
+                    doesn't snag. Will definitely reorder when I run out.</p>
+            </div>
+            <div class="review-card">
+                <div class="reviewer">
+                    <div class="avatar">A</div>
+                    <div>
+                        <div class="reviewer-name">Ana Reyes</div>
+                        <div class="review-date">January 2025</div>
+                    </div>
+                </div>
+                <div class="review-stars">⭐⭐⭐⭐</div>
+                <p class="review-text">Good quality notebooks. The lines are evenly spaced and the cover is firm.
+                    Knocked off 1 star only because I wish there were more color options.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RELATED PRODUCTS -->
+    <div class="related-section">
+        <h2>You Might Also Like</h2>
+        <div class="related-grid">
+            <div class="product-card">
+                <div class="r-img">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 2H5C3.9 2 3 2.9 3 4V22C3 23.1 3.9 24 5 24H19C20.1 24 21 23.1 21 22V4C21 2.9 20.1 2 19 2ZM19 22H5V4H19V22Z"/>
+                    </svg>
+                </div>
+                <div class="r-name">Gel Pen Pack × 12</div>
+                <div class="r-footer"><span class="r-price">₱99</span><button class="r-btn">+ Add</button></div>
+            </div>
+            <div class="product-card">
+                <div class="r-img">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 3H21V7H3V3ZM3 8H21V21C21 22.1 20.1 23 19 23H5C3.9 23 3 22.1 3 21V8Z"/>
+                    </svg>
+                </div>
+                <div class="r-name">Engineering Set</div>
+                <div class="r-footer"><span class="r-price">₱129</span><button class="r-btn">+ Add</button></div>
+            </div>
+            <div class="product-card">
+                <div class="r-img">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V5H19V19Z"/>
+                    </svg>
+                </div>
+                <div class="r-name">Stationery Bundle</div>
+                <div class="r-footer"><span class="r-price">₱179</span><button class="r-btn">+ Add</button></div>
+            </div>
+            <div class="product-card">
+                <div class="r-img">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 21C9 21.55 8.55 22 8 22C7.45 22 7 21.55 7 21C7 20.45 7.45 20 8 20C8.55 20 9 20.45 9 21ZM17 21C17 21.55 16.55 22 16 22C15.45 22 15 21.55 15 21C15 20.45 15.45 20 16 20C16.55 20 17 20.45 17 21ZM16 9V12H7V2H2V4H4V20C4 20.55 4.45 21 5 21H20V19H6V9H17Z"/>
+                    </svg>
+                </div>
+                <div class="r-name">LED Desk Lamp</div>
+                <div class="r-footer"><span class="r-price">₱499</span><button class="r-btn">+ Add</button></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <span class="footer-logo">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 9V22H18V9M6 9L7 3H17L18 9M10 13V19M14 13V19"/>
+            </svg>
+            Campus Supply Store
+        </span>
+        <p>© 2025 Campus Supply Store · Built with ❤️ for students</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('campus_cart') || '[]');
+        const images = [
+            { svg: '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M4 6H20C21.1 6 22 6.9 22 8V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V8C2 6.9 2.9 6 4 6Z" fill="url(#grad1)"/><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#FF3366;stop-opacity:1" /><stop offset="100%" style="stop-color:#00C9A7;stop-opacity:1" /></linearGradient></defs><line x1="6" y1="10" x2="18" y2="10" stroke="white" stroke-width="1.5"/><line x1="6" y1="14" x2="18" y2="14" stroke="white" stroke-width="1.5"/><line x1="6" y1="18" x2="18" y2="18" stroke="white" stroke-width="1.5"/></svg>', name: 'Blue' },
+            { svg: '<svg viewBox="0 0 24 24" fill="#FF6B6B" xmlns="http://www.w3.org/2000/svg"><path d="M4 6H20C21.1 6 22 6.9 22 8V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V8C2 6.9 2.9 6 4 6Z"/><line x1="6" y1="10" x2="18" y2="10" stroke="white" stroke-width="1.5"/><line x1="6" y1="14" x2="18" y2="14" stroke="white" stroke-width="1.5"/><line x1="6" y1="18" x2="18" y2="18" stroke="white" stroke-width="1.5"/></svg>', name: 'Pink' },
+            { svg: '<svg viewBox="0 0 24 24" fill="#00C9A7" xmlns="http://www.w3.org/2000/svg"><path d="M4 6H20C21.1 6 22 6.9 22 8V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V8C2 6.9 2.9 6 4 6Z"/><line x1="6" y1="10" x2="18" y2="10" stroke="white" stroke-width="1.5"/><line x1="6" y1="14" x2="18" y2="14" stroke="white" stroke-width="1.5"/><line x1="6" y1="18" x2="18" y2="18" stroke="white" stroke-width="1.5"/></svg>', name: 'Green' },
+            { svg: '<svg viewBox="0 0 24 24" fill="#3B82F6" xmlns="http://www.w3.org/2000/svg"><path d="M4 6H20C21.1 6 22 6.9 22 8V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V8C2 6.9 2.9 6 4 6Z"/><line x1="6" y1="10" x2="18" y2="10" stroke="white" stroke-width="1.5"/><line x1="6" y1="14" x2="18" y2="14" stroke="white" stroke-width="1.5"/><line x1="6" y1="18" x2="18" y2="18" stroke="white" stroke-width="1.5"/></svg>', name: 'Navy' }
+        ];
+
+        function updateCartCount() {
+            const total = cart.reduce((s, c) => s + c.qty, 0);
+            document.getElementById('cartCount').textContent = total;
+        }
+
+        function changeMainImg(index) {
+            const mainImg = document.getElementById('mainImg');
+            mainImg.innerHTML = images[index].svg;
+            document.querySelectorAll('.thumb').forEach((t, i) => {
+                t.classList.toggle('active', i === index);
+            });
+        }
+
+        function changeQty(delta) {
+            const input = document.getElementById('qty');
+            let val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            if (val > 20) val = 20;
+            input.value = val;
+        }
+
+        function addToCart() {
+            const quantity = parseInt(document.getElementById('qty').value);
+            const existing = cart.find(c => c.id === 1);
+            if (existing) existing.qty += quantity;
+            else cart.push({ id: 1, name: 'Spiral Notebook Set', price: 149, qty: quantity });
+            localStorage.setItem('campus_cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast('✅ Added to cart!');
+        }
+
+        function toggleWish(btn) {
+            const heartEmpty = btn.querySelector('.heart-empty');
+            const wished = heartEmpty.style.display !== 'none';
+            
+            if (wished) {
+                heartEmpty.style.display = 'none';
+                btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="display:block;"><path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/></svg>Wishlisted';
+            } else {
+                btn.innerHTML = '<svg class="heart-empty" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="display:block;"><path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/></svg>Wishlist';
+            }
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        updateCartCount();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+</body>
+
+</html>
